@@ -1,0 +1,34 @@
+{
+  "enabled": true,
+  "description": "multi_metric_event activation",
+  "version": "0.0.1",
+  "activationContext": "REMOTE",
+  "pythonRemote": {
+    "endpoints": [
+      {
+        "environment_url": "https://bae33537.live.dynatrace.com",
+        "api_token": "{{dynatraceApiToken}}",
+        "alert_title": "Multi-metric threshold breached",
+        "alert_description": "All configured metrics breached their thresholds for the configured opening window.",
+        "entity_selector": "",
+        "open_window_minutes": 3,
+        "close_window_minutes": 3,
+        "event_timeout_minutes": 5,
+        "metrics": [
+          {
+            "name": "CPU usage",
+            "metric_selector": "builtin:host.cpu.usage:splitBy():avg",
+            "comparator": "ABOVE",
+            "threshold": 90
+          },
+          {
+            "name": "Memory usage",
+            "metric_selector": "builtin:host.mem.usage:splitBy():avg",
+            "comparator": "ABOVE",
+            "threshold": 85
+          }
+        ]
+      }
+    ]
+  }
+}

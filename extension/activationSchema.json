@@ -1,0 +1,246 @@
+{
+  "types": {
+    "dynatrace.datasource.python:multi_metric_event-metric": {
+      "type": "object",
+      "displayName": "Metric threshold",
+      "summaryPattern": "{name}: {metric_selector} {comparator} {threshold}",
+      "properties": {
+        "name": {
+          "displayName": "Name",
+          "type": "text",
+          "nullable": false,
+          "default": "Metric",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          ],
+          "maxItems": 1
+        },
+        "metric_selector": {
+          "displayName": "Metric selector",
+          "description": "Dynatrace Metrics API v2 metric selector. Use transformations such as splitBy, avg, max, fold, or filter as needed.",
+          "type": "text",
+          "nullable": false,
+          "default": "",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          ],
+          "maxItems": 1
+        },
+        "comparator": {
+          "displayName": "Comparator",
+          "description": "Allowed values: ABOVE, ABOVE_OR_EQUAL, BELOW, BELOW_OR_EQUAL.",
+          "type": "text",
+          "nullable": false,
+          "default": "ABOVE",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 1,
+              "maxLength": 20
+            }
+          ],
+          "maxItems": 1
+        },
+        "threshold": {
+          "displayName": "Threshold",
+          "type": "integer",
+          "nullable": false,
+          "default": 0,
+          "maxItems": 1
+        }
+      }
+    },
+    "dynatrace.datasource.python:multi_metric_event-endpoint": {
+      "type": "object",
+      "displayName": "Multi-metric alert",
+      "summaryPattern": "{alert_title}",
+      "properties": {
+        "environment_url": {
+          "displayName": "Dynatrace environment URL",
+          "description": "Example: https://abc12345.live.dynatrace.com or https://your-domain/e/tenant-id",
+          "type": "text",
+          "nullable": false,
+          "default": "",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          ],
+          "maxItems": 1
+        },
+        "api_token": {
+          "displayName": "Dynatrace API token",
+          "description": "Requires the metrics.read permission.",
+          "type": "secret",
+          "nullable": false,
+          "default": "",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          ],
+          "maxItems": 1
+        },
+        "alert_title": {
+          "displayName": "Problem title",
+          "type": "text",
+          "nullable": false,
+          "default": "Multi-metric threshold breached",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          ],
+          "maxItems": 1
+        },
+        "alert_description": {
+          "displayName": "Problem description",
+          "type": "text",
+          "nullable": false,
+          "default": "",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 0,
+              "maxLength": 1000
+            }
+          ],
+          "maxItems": 1
+        },
+        "entity_selector": {
+          "displayName": "Event entity selector",
+          "description": "Optional Events API v2 entity selector for attaching the problem to an entity.",
+          "type": "text",
+          "nullable": false,
+          "default": "",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 0,
+              "maxLength": 2000
+            }
+          ],
+          "maxItems": 1
+        },
+        "open_window_minutes": {
+          "displayName": "Open sliding window (minutes)",
+          "description": "Every configured metric must breach its threshold in every 1-minute sample in this window.",
+          "type": "integer",
+          "nullable": false,
+          "default": 3,
+          "maxItems": 1
+        },
+        "close_window_minutes": {
+          "displayName": "Close sliding window (minutes)",
+          "description": "After the alert is open, the extension stops refreshing it only after this many consecutive non-breaching checks.",
+          "type": "integer",
+          "nullable": false,
+          "default": 3,
+          "maxItems": 1
+        },
+        "event_timeout_minutes": {
+          "displayName": "Event timeout (minutes)",
+          "description": "Dynatrace closes the custom alert when the extension stops refreshing it and this timeout expires.",
+          "type": "integer",
+          "nullable": false,
+          "default": 5,
+          "maxItems": 1
+        },
+        "metrics": {
+          "displayName": "Metric thresholds",
+          "type": "list",
+          "items": {
+            "type": {
+              "$ref": "#/types/dynatrace.datasource.python:multi_metric_event-metric"
+            }
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 20,
+          "metaData": {
+            "addItemButton": "Add metric threshold"
+          }
+        }
+      }
+    },
+    "pythonRemote": {
+      "type": "object",
+      "properties": {
+        "endpoints": {
+          "displayName": "Multi-metric alerts",
+          "type": "list",
+          "items": {
+            "type": {
+              "$ref": "#/types/dynatrace.datasource.python:multi_metric_event-endpoint"
+            }
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 100,
+          "metaData": {
+            "addItemButton": "Add alert"
+          }
+        }
+      }
+    },
+    "pythonLocal": {
+      "type": "object",
+      "properties": {
+        "endpoints": {
+          "displayName": "Multi-metric alerts",
+          "type": "list",
+          "items": {
+            "type": {
+              "$ref": "#/types/dynatrace.datasource.python:multi_metric_event-endpoint"
+            }
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 100,
+          "metaData": {
+            "addItemButton": "Add alert"
+          }
+        }
+      }
+    }
+  },
+  "dynatrace": "1",
+  "description": "Multi-metric event configuration",
+  "schemaId": "python-extension.activation",
+  "displayName": "Multi-metric event configuration",
+  "ownerProductManagement": "dynatrace",
+  "ownerDevelopment": "dynatrace",
+  "maturity": "GENERAL_AVAILABILITY",
+  "allowedScopes": [
+    "tenant"
+  ],
+  "multiObject": false,
+  "properties": {
+    "pythonLocal": {
+      "displayName": "Python Local Extension",
+      "type": {
+        "$ref": "#/types/pythonLocal"
+      }
+    },
+    "pythonRemote": {
+      "displayName": "Python Remote Extension",
+      "type": {
+        "$ref": "#/types/pythonRemote"
+      }
+    }
+  }
+}
